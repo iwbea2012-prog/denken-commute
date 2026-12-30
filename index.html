@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f2a4a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="電験三種">
+<link rel="icon" href="icons/hub.png">
+<link rel="apple-touch-icon" id="ati" href="icons/hub-180.png">
+<title>電験三種 移動中</title>
+<script>(function(){const m=new URLSearchParams(location.search).get("m");
+ const map={drive:["icons/drive-180.png","電験 運転"],train:["icons/train-180.png","電験 電車"]};
+ if(map[m]){document.getElementById("ati").href=map[m][0];document.title=map[m][1];
+  document.querySelector('meta[name="apple-mobile-web-app-title"]').content=map[m][1]}})();</script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,"Hiragino Sans","Yu Gothic",sans-serif;background:#eef2f7;color:#1f2937;min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:12px 14px 130px}
+h1{font-size:1.2rem;margin:6px 0 10px;color:#0f2a4a}
+.card{background:#fff;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 1px 4px #0001}
+.card h2{font-size:.98rem;margin:0 0 8px;color:#0f2a4a}
+.stat{font-size:.85rem;color:#6b7280;line-height:1.6}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.b{display:block;width:100%;padding:16px 10px;border:0;border-radius:14px;background:#1d4ed8;color:#fff;font-size:1rem;font-weight:700;cursor:pointer;text-align:center;font-family:inherit}
+.b.g{background:#059669}.b.o{background:#ea580c}.b.s{background:#e5e7eb;color:#111}.b.y{background:#ca8a04}.b.r{background:#dc2626}
+.b small{display:block;font-weight:400;opacity:.9;font-size:.75rem;margin-top:3px}
+.b.xl{padding:26px 10px;font-size:1.3rem}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px}
+.top button{border:0;background:#e5e7eb;border-radius:10px;padding:10px 14px;font-size:.95rem;font-family:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.chip{border:2px solid #cbd5e1;background:#fff;border-radius:22px;padding:9px 14px;font-size:.92rem;font-family:inherit;color:#334155}
+.chip.on{border-color:#1d4ed8;background:#dbeafe;color:#1e3a8a;font-weight:700}
+label.l{display:block;font-size:.85rem;color:#475569;margin:8px 0 2px;font-weight:700}
+select,input[type=date]{width:100%;padding:11px;border-radius:10px;border:1px solid #cbd5e1;font-size:1rem;background:#fff;font-family:inherit}
+.stage{background:#fff;border-radius:18px;padding:22px 16px;min-height:50vh;text-align:center;box-shadow:0 1px 4px #0001;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.q{font-size:1.25rem;font-weight:700;line-height:1.6}
+.ans{font-size:1.15rem;color:#065f46;font-weight:700;line-height:1.6}
+.exp{font-size:.98rem;color:#374151;line-height:1.7;text-align:left}
+.f{font-family:"SF Mono",Menlo,Consolas,monospace;background:#f1f5f9;border-radius:10px;padding:10px 12px;font-size:1rem;color:#0f2a4a;text-align:left;line-height:1.6}
+.tag{display:inline-block;background:#dbeafe;color:#1e40af;border-radius:20px;padding:3px 12px;font-size:.8rem;align-self:center}
+.phase{font-size:1rem;color:#64748b;font-weight:700;letter-spacing:.1em}
+.bottom{position:fixed;left:0;right:0;bottom:0;background:#fffe;backdrop-filter:blur(6px);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;max-width:560px;margin:0 auto}
+.bottom .b{flex:1;min-height:64px}
+.ch{display:block;width:100%;text-align:left;padding:14px;margin:7px 0;border-radius:12px;border:2px solid #cbd5e1;background:#fff;font-size:1.02rem;font-family:inherit;color:#111}
+.ch.ok{border-color:#059669;background:#d1fae5}.ch.ng{border-color:#dc2626;background:#fee2e2}
+.bar{height:8px;background:#e5e7eb;border-radius:8px;overflow:hidden;margin:3px 0 8px}.bar i{display:block;height:100%;background:#1d4ed8}
+.row{display:flex;justify-content:space-between;font-size:.88rem;gap:6px}
+.warn{background:#fef3c7;border-radius:12px;padding:10px 12px;font-size:.85rem;line-height:1.6;color:#78350f}
+.big{font-size:2.2rem;font-weight:800;color:#0f2a4a}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
+.tabs button{border:0;border-radius:10px;padding:10px 4px;background:#e5e7eb;font-size:.85rem;font-family:inherit}
+.tabs button.on{background:#0f2a4a;color:#fff;font-weight:700}
+details summary{cursor:pointer;font-weight:700;color:#0f2a4a;padding:6px 0}
+.fl{border-top:1px solid #eef2f7;padding:8px 0}
+.fl .fq{font-size:.88rem;color:#475569}
+#nosleep{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:0;top:0}
+</style></head>
+<body>
+<video id="nosleep" src="nosleep.mp4" muted playsinline loop></video>
+<div class="wrap" id="app"></div>
+<div class="bottom" id="bottom" style="display:none"></div>
+<script src="data.js"></script>
+<script>
+/* ---------- 共通 ---------- */
+const $=s=>document.querySelector(s);
+const KEY="denken3";
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S.h=S.h||{};S.set=Object.assign({rate:1.0,think:5,exp:true},S.set||{});S.log=S.log||{};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const today=()=>new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
+function lg(){const d=today();S.log[d]=S.log[d]||{drive:0,heard:0,answered:0};return S.log[d]}
+const H=id=>S.h[id]||(S.h[id]={n:0,ok:0,ng:0,w:false});
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const MODE=new URLSearchParams(location.search).get("m")||"hub";
+const subj=k=>SUBJECTS.find(x=>x.key===k);
+function pick(s,u){return Q.filter(x=>(!s||x.s===s)&&(!u||x.u===u))}
+const weak=list=>list.filter(x=>H(x.id).w);
+
+/* ---------- 音声 ---------- */
+let voices=[];function loadV(){try{voices=speechSynthesis.getVoices()}catch(e){}}
+loadV();try{speechSynthesis.onvoiceschanged=loadV}catch(e){}
+const RKEYS=Object.keys(READ).sort((a,b)=>b.length-a.length);
+function yomi(t){for(const k of RKEYS)t=t.split(k).join(READ[k]);return t}
+let run=0,paused=false;
+function stopAll(){run++;paused=false;try{speechSynthesis.cancel()}catch(e){}}
+function say(text){return new Promise(res=>{let done=false;const fin=()=>{if(!done){done=true;res()}};
+ try{const u=new SpeechSynthesisUtterance(yomi(text));u.lang="ja-JP";u.rate=S.set.rate;
+  const v=voices.filter(x=>(x.lang||"").replace("_","-").startsWith("ja"));
+  const pref=v.find(x=>/Kyoko|O-ren|Otoya|Hattori|Google/.test(x.name))||v[0];if(pref)u.voice=pref;
+  u.onend=fin;u.onerror=fin;try{speechSynthesis.resume()}catch(e){}speechSynthesis.speak(u);
+  setTimeout(fin,(text.length*320)/S.set.rate+4000)}catch(e){fin()}})}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function waitPause(tk){while(paused&&tk===run)await sleep(300)}
+let ac=null;
+function beep(f){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume();
+ const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f||880;g.gain.value=.2;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.15)}catch(e){}return sleep(300)}
+let wl=null;
+async function keepAwake(){try{$("#nosleep").play().catch(()=>{})}catch(e){}
+ try{if(navigator.wakeLock)wl=await navigator.wakeLock.request("screen")}catch(e){}}
+function releaseAwake(){try{$("#nosleep").pause()}catch(e){}try{wl&&wl.release()}catch(e){}wl=null}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&DRV.on)keepAwake()});
+
+function bottom(html){const b=$("#bottom");if(!html){b.style.display="none";b.innerHTML="";return}b.style.display="flex";b.innerHTML=html}
+
+/* ---------- ハブ ---------- */
+function hub(){stopAll();releaseAwake();bottom("");
+ const L=lg();let cd="";
+ if(S.exam){const d=Math.ceil((new Date(S.exam+"T00:00:00+09:00")-Date.now())/864e5);if(d>=0)cd=`<div class="card" style="text-align:center"><div class="stat">試験まで</div><div class="big">${d}日</div><div class="stat">${S.exam}</div></div>`}
+ let prog="";
+ for(const s of SUBJECTS){prog+=`<details ${s.key==="理論"?"open":""}><summary>${esc(s.name)}</summary>`;
+  for(const u of s.units){const it=pick(s.key,u);const heard=it.filter(x=>H(x.id).n>0||H(x.id).ok>0).length;const w=weak(it).length;
+   prog+=`<div class="row"><span>${esc(u)}</span><span>${heard}/${it.length}問${w?` ・<b style="color:#dc2626">苦手${w}</b>`:""}</span></div><div class="bar"><i style="width:${Math.round(heard/it.length*100)}%"></i></div>`}
+  prog+="</details>"}
+ $("#app").innerHTML=`<h1>⚡ 電験三種 移動中問題集</h1>${cd}
+ <div class="card"><div class="grid">
+  <button class="b xl" onclick="go('drive')">🚗 運転モード<small>聞き流し・画面を見ない</small></button>
+  <button class="b g xl" onclick="go('train')">🚃 電車モード<small>4択・カード・苦手復習</small></button></div>
+  <p class="stat" style="margin:10px 0 0">今日：運転 ${Math.round(L.drive)}分 ／ 聞いた問題 ${L.heard}問 ／ 解いた問題 ${L.answered}問<br>収録：${Q.length}問（${SUBJECTS.map(s=>s.key+" "+pick(s.key).length+"問").join("、")}）</p></div>
+ <div class="card"><h2>進み具合</h2>${prog}</div>
+ <div class="card"><h2>設定</h2>
+  <label class="l">読み上げの速さ</label><div class="chips">${[0.8,0.9,1.0,1.1,1.2,1.3].map(r=>`<button class="chip ${S.set.rate==r?"on":""}" onclick="S.set.rate=${r};save();hub()">${r}</button>`).join("")}</div>
+  <label class="l">考える時間（ピッ音のあと）</label><div class="chips">${[3,5,8,12].map(r=>`<button class="chip ${S.set.think==r?"on":""}" onclick="S.set.think=${r};save();hub()">${r}秒</button>`).join("")}</div>
+  <label class="l">解説の読み上げ</label><div class="chips"><button class="chip ${S.set.exp?"on":""}" onclick="S.set.exp=true;save();hub()">あり</button><button class="chip ${!S.set.exp?"on":""}" onclick="S.set.exp=false;save();hub()">なし（答えだけ）</button></div>
+  <label class="l">受験日（カウントダウン用）</label><input type="date" value="${S.exam||""}" onchange="S.exam=this.value;save();hub()">
+  <div style="margin-top:10px"><button class="b s" onclick="testVoice()">🔊 声のテスト</button></div></div>
+ <div class="card"><h2>📱 iPhoneでの使い方</h2><div class="stat">
+  ・Safariで開き、共有ボタン →「ホーム画面に追加」。運転用は <b>?m=drive</b>、電車用は <b>?m=train</b> のURLで追加すると、アイコンが分かれます。<br>
+  ・iPhoneは<b>画面がロックされると読み上げが止まります</b>。運転中はホルダーに固定し、充電しながら使ってください（アプリ側でも画面が消えないようにしています）。<br>
+  ・車のBluetoothにつなぐと、車のスピーカーから聞こえます。<br>
+  ・消音スイッチ（マナーモード）がオンだと、ピッ音が鳴らないことがあります。</div></div>`}
+function go(m){location.href="?m="+m}
+function testVoice(){say("電験三種、運転モードの声のテストです。並列の合成抵抗は、和分の積。");beep()}
+
+/* ---------- 運転モード ---------- */
+const DRV={on:false,s:"理論",u:"",min:40,order:"smart",cur:null,phase:""};
+function driveSetup(){stopAll();releaseAwake();DRV.on=false;
+ const s=subj(DRV.s);const it=pick(DRV.s,DRV.u);
+ $("#app").innerHTML=`<div class="top"><h1>🚗 運転モード</h1><button onclick="go('hub')">ホーム</button></div>
+ <div class="card"><label class="l">科目</label><div class="chips">${SUBJECTS.map(x=>`<button class="chip ${DRV.s===x.key?"on":""}" onclick="DRV.s='${x.key}';DRV.u='';driveSetup()">${esc(x.key)}</button>`).join("")}<button class="chip ${DRV.s===""?"on":""}" onclick="DRV.s='';DRV.u='';driveSetup()">ぜんぶ</button></div>
+ ${s?`<label class="l">単元</label><div class="chips"><button class="chip ${!DRV.u?"on":""}" onclick="DRV.u='';driveSetup()">すべて</button>${s.units.map(u=>`<button class="chip ${DRV.u===u?"on":""}" onclick="DRV.u='${u}';driveSetup()">${esc(u)}</button>`).join("")}</div>`:""}
+ <label class="l">出題の順番</label><div class="chips"><button class="chip ${DRV.order==="smart"?"on":""}" onclick="DRV.order='smart';driveSetup()">おまかせ（苦手・初めての問題を優先）</button><button class="chip ${DRV.order==="seq"?"on":""}" onclick="DRV.order='seq';driveSetup()">単元の順番どおり</button></div>
+ <label class="l">時間</label><div class="chips">${[10,20,40,60,120].map(m=>`<button class="chip ${DRV.min===m?"on":""}" onclick="DRV.min=${m};driveSetup()">${m}分</button>`).join("")}</div>
+ <p class="stat">対象 ${it.length}問 ／ うち苦手 ${weak(it).length}問 ／ 考える時間 ${S.set.think}秒（ホームの設定で変更）</p></div>
+ <div class="warn">⚠ <b>出発前に</b>スタートを押してください。走行中は画面を見たり触ったりしないでください。止めるときは、停車してから操作してください。</div>`;
+ bottom(`<button class="b o xl" onclick="driveStart()">▶ スタート</button>`)}
+function queue(){let it=pick(DRV.s,DRV.u);
+ if(DRV.order==="seq")return it.slice();
+ const w=shuffle(it.filter(x=>H(x.id).w)),nw=shuffle(it.filter(x=>!H(x.id).w&&H(x.id).n===0&&H(x.id).ok===0)),rest=shuffle(it.filter(x=>!H(x.id).w&&(H(x.id).n>0||H(x.id).ok>0))).sort((a,b)=>H(a.id).n-H(b.id).n);
+ return w.concat(nw,rest)}
+function driveView(){const x=DRV.cur;
+ $("#app").innerHTML=`<div class="top"><h1>🚗 再生中</h1><span class="stat" id="dtime"></span></div>
+ <div class="stage">${x?`<span class="tag">${esc(x.s)}・${esc(x.u)}</span><div class="phase">${esc(DRV.phase)}</div><div class="q">${esc(x.q)}</div>${DRV.phase==="答え"||DRV.phase==="解説"?`<div class="ans">${esc(x.a)}</div>${x.f?`<div class="f">${esc(x.f)}</div>`:""}`:""}`:`<div class="phase">${esc(DRV.phase)}</div>`}</div>`;
+ tick()}
+function tick(){const e=$("#dtime");if(e&&DRV.t0)e.textContent=Math.floor((Date.now()-DRV.t0)/60000)+"分 / "+DRV.min+"分 ・ "+DRV.count+"問"}
+function setBottomDrive(){bottom(`<button class="b s" onclick="drivePause()">${paused?"▶ 再開":"⏸ 一時停止"}</button><button class="b r" onclick="driveStop()">■ 終わる</button>`)}
+function drivePause(){paused=!paused;if(paused){try{speechSynthesis.cancel()}catch(e){}}setBottomDrive()}
+function driveStop(){const tk=run;stopAll();finishDrive(true)}
+function finishDrive(silent){if(!DRV.on)return;DRV.on=false;const m=(Date.now()-DRV.t0)/60000;lg().drive+=m;save();releaseAwake();
+ $("#app").innerHTML=`<div class="top"><h1>🚗 おつかれさまでした</h1><button onclick="go('hub')">ホーム</button></div><div class="card" style="text-align:center"><div class="big">${DRV.count}問</div><div class="stat">${Math.round(m)}分 聞きました</div></div>`;
+ bottom(`<button class="b" onclick="driveSetup()">もう一度</button><button class="b s" onclick="go('hub')">ホーム</button>`)}
+async function driveStart(){
+ stopAll();const tk=run;DRV.on=true;DRV.t0=Date.now();DRV.count=0;DRV.cur=null;DRV.phase="はじまります";
+ say("運転モードを始めます。問題のあと、ピッという音が鳴ったら、声に出して答えてみてください。");  // iPhoneはタップの中で最初の読み上げが必要
+ beep(660);keepAwake();driveView();setBottomDrive();
+ const timer=setInterval(()=>{if(!DRV.on){clearInterval(timer);return}tick()},5000);
+ await sleep(6500);
+ let q=queue(),recent=[],lastU="";const end=DRV.t0+DRV.min*60000;
+ if(!q.length){await say("この範囲には問題がありません。");finishDrive();return}
+ while(tk===run&&Date.now()<end){
+  if(!q.length)q=queue();
+  const x=q.shift();DRV.cur=x;
+  await waitPause(tk);if(tk!==run)break;
+  if(x.u!==lastU){DRV.phase="単元";driveView();await say("ここから、"+x.s+"の、"+x.u+"です。");lastU=x.u;await sleep(500)}
+  DRV.phase="問題";driveView();await say("問題。"+x.q);if(tk!==run)break;
+  await beep();DRV.phase="考える時間";driveView();
+  for(let i=0;i<S.set.think*2&&tk===run;i++){await sleep(500);await waitPause(tk)}
+  if(tk!==run)break;
+  await beep(1320);DRV.phase="答え";driveView();await say("答え。"+x.a);if(tk!==run)break;
+  if(S.set.exp){DRV.phase="解説";await say(x.e)}
+  const h=H(x.id);h.n++;h.t=Date.now();DRV.count++;lg().heard++;save();tick();
+  recent.push(x);await sleep(1300);
+  if(recent.length>=8&&tk===run&&Date.now()<end){
+   DRV.phase="おさらい";DRV.cur=null;driveView();await say("ここで、いまの8問をおさらいします。");
+   for(const r of recent){if(tk!==run)break;await waitPause(tk);DRV.cur=r;DRV.phase="おさらい";driveView();await say(r.q);await sleep(2500);await say(r.a);await sleep(800)}
+   recent=[];lastU=""}
+ }
+ if(tk===run){DRV.phase="終了";DRV.cur=null;driveView();await say("時間になりました。今日は"+DRV.count+"問、聞きました。おつかれさまでした。運転に気をつけて。");finishDrive()}
+}
+
+/* ---------- 電車モード ---------- */
+const TR={tab:"quiz",s:"理論",u:"",list:[],i:0,ok:0,done:false,picked:null,order:null,show:false};
+function trainHome(){stopAll();bottom("");
+ const s=subj(TR.s);const it=pick(TR.s,TR.u);
+ const tabs=[["quiz","4択"],["card","カード"],["weak","苦手"],["list","公式一覧"]].map(([k,n])=>`<button class="${TR.tab===k?"on":""}" onclick="TR.tab='${k}';trainHome()">${n}</button>`).join("");
+ let body="";
+ const sel=`<label class="l">科目</label><div class="chips">${SUBJECTS.map(x=>`<button class="chip ${TR.s===x.key?"on":""}" onclick="TR.s='${x.key}';TR.u='';trainHome()">${esc(x.key)}</button>`).join("")}</div>
+  ${s?`<label class="l">単元</label><div class="chips"><button class="chip ${!TR.u?"on":""}" onclick="TR.u='';trainHome()">すべて</button>${s.units.map(u=>`<button class="chip ${TR.u===u?"on":""}" onclick="TR.u='${u}';trainHome()">${esc(u)}</button>`).join("")}</div>`:""}`;
+ if(TR.tab==="quiz")body=`<div class="card">${sel}<p class="stat">${it.length}問からランダムに10問。まだ解いていない問題と苦手を優先します。</p><button class="b g" onclick="startQuiz('quiz')">▶ 4択を始める</button></div>`;
+ if(TR.tab==="card")body=`<div class="card">${sel}<p class="stat">問題を見て答えを思い浮かべ、めくって自己採点します。運転中に聞いた問題の確認に。</p><button class="b" onclick="startQuiz('card')">▶ カードを始める</button></div>`;
+ if(TR.tab==="weak"){const w=weak(Q);body=`<div class="card"><h2>苦手な問題 ${w.length}問</h2><p class="stat">4択やカードで間違えた問題です。正解すると外れます。運転モードの「おまかせ」でも優先して出題されます。</p>${w.length?`<button class="b r" onclick="startQuiz('weak')">▶ 苦手を4択で復習</button>`:`<p>今は苦手な問題はありません 👍</p>`}</div>`+(w.length?`<div class="card">${w.map(x=>`<div class="fl"><div class="fq">${esc(x.u)}｜${esc(x.q)}</div><div><b>${esc(x.a)}</b></div></div>`).join("")}</div>`:"")}
+ if(TR.tab==="list"){body=`<div class="card">${sel}</div><div class="card">${it.map(x=>`<div class="fl"><div class="fq">${esc(x.u)}｜${esc(x.q)}</div><div><b>${esc(x.a)}</b></div>${x.f?`<div class="f" style="margin-top:4px">${esc(x.f)}</div>`:""}</div>`).join("")}</div>`}
+ $("#app").innerHTML=`<div class="top"><h1>🚃 電車モード</h1><button onclick="go('hub')">ホーム</button></div><div class="tabs">${tabs}</div>${body}`}
+function startQuiz(kind){
+ let it=kind==="weak"?weak(Q):pick(TR.s,TR.u);
+ if(kind!=="weak"){const a=shuffle(it.filter(x=>H(x.id).w)),b=shuffle(it.filter(x=>!H(x.id).w&&!H(x.id).ok)),c=shuffle(it.filter(x=>!H(x.id).w&&H(x.id).ok));it=a.concat(b,c)}
+ else it=shuffle(it);
+ TR.kind=kind==="card"?"card":"quiz";TR.list=it.slice(0,10);TR.i=0;TR.ok=0;TR.results=[];showQ()}
+function showQ(){const x=TR.list[TR.i];TR.picked=null;TR.show=false;
+ if(!x){return quizEnd()}
+ if(TR.kind==="quiz"&&x.c){TR.order=shuffle([0,1,2,3])}
+ renderQ()}
+function renderQ(){const x=TR.list[TR.i];const n=`${TR.i+1} / ${TR.list.length}`;
+ let h=`<div class="top"><h1>🚃 ${TR.kind==="card"?"カード":"4択"}</h1><span class="stat">${n}</span><button onclick="trainHome()">やめる</button></div>
+ <div class="card"><span class="tag">${esc(x.s)}・${esc(x.u)}</span><div class="q" style="margin:10px 0">${esc(x.q)}</div>
+ <button class="chip" onclick="say(TR.list[TR.i].q)">🔊 読み上げ</button>`;
+ if(TR.kind==="quiz"&&x.c){
+  h+=TR.order.map(k=>{let cls="";if(TR.picked!==null){if(k===0)cls="ok";else if(k===TR.picked)cls="ng"}
+   return`<button class="ch ${cls}" ${TR.picked!==null?"disabled":""} onclick="answer(${k})">${esc(x.c[k])}</button>`}).join("");
+  if(TR.picked!==null)h+=explain(x,TR.picked===0);
+  h+="</div>";$("#app").innerHTML=h;
+  bottom(TR.picked!==null?`<button class="b" onclick="TR.i++;showQ()">次へ ▶</button>`:"");
+ }else{
+  if(TR.show)h+=explain(x,null);
+  h+="</div>";$("#app").innerHTML=h;
+  bottom(TR.show?`<button class="b r" onclick="selfGrade(false)">× まだ</button><button class="b g" onclick="selfGrade(true)">○ 覚えた</button>`:`<button class="b" onclick="TR.show=true;renderQ()">答えを見る</button>`)}
+ window.scrollTo(0,0)}
+function explain(x,ok){return`<div style="margin-top:12px;text-align:left">${ok===null?"":ok?`<div class="ans">⭕ 正解！</div>`:`<div style="color:#dc2626;font-weight:700">❌ 不正解</div>`}
+ <div class="ans" style="margin-top:6px">${esc(x.a)}</div>${x.f?`<div class="f" style="margin:8px 0">${esc(x.f)}</div>`:""}<div class="exp">${esc(x.e)}</div></div>`}
+function record(x,ok){const h=H(x.id);if(ok){h.ok++;h.w=false}else{h.ng++;h.w=true}h.t=Date.now();lg().answered++;if(ok)TR.ok++;TR.results.push([x,ok]);save()}
+function answer(k){const x=TR.list[TR.i];TR.picked=k;record(x,k===0);renderQ()}
+function selfGrade(ok){record(TR.list[TR.i],ok);TR.i++;showQ()}
+function quizEnd(){const n=TR.list.length;
+ $("#app").innerHTML=`<div class="top"><h1>🚃 結果</h1><button onclick="go('hub')">ホーム</button></div>
+ <div class="card" style="text-align:center"><div class="big">${TR.ok} / ${n}</div><div class="stat">${TR.ok===n?"全問正解！すばらしい":"間違えた問題は「苦手」に入り、運転モードで優先して出ます"}</div></div>
+ <div class="card">${TR.results.map(([x,ok])=>`<div class="fl"><div class="fq">${ok?"⭕":"❌"} ${esc(x.q)}</div><div><b>${esc(x.a)}</b></div></div>`).join("")}</div>`;
+ bottom(`<button class="b" onclick="startQuiz(TR.kind==='card'?'card':'quiz')">もう10問</button><button class="b s" onclick="trainHome()">メニュー</button>`)}
+
+/* ---------- 起動 ---------- */
+if(MODE==="drive")driveSetup();else if(MODE==="train")trainHome();else hub();
+</script>
+</body></html>
